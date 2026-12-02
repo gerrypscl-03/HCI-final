@@ -4,7 +4,10 @@
 # ---------------------------------------------------------------------------
 # Images & Graphics
 # ---------------------------------------------------------------------------
-*.png                filter=lfs diff=lfs merge=lfs -text
+# PNGs ship through the Vite public/ folder and are served at runtime, so they
+# must be stored as regular blobs. Hosts such as Vercel check out repositories
+# without hydrating Git LFS, which would deploy pointer text instead of images.
+*.png                -filter -diff -merge -text
 *.jpg                filter=lfs diff=lfs merge=lfs -text
 *.jpeg               filter=lfs diff=lfs merge=lfs -text
 *.gif                filter=lfs diff=lfs merge=lfs -text

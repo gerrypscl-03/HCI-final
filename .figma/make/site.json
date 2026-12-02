@@ -1,10 +1,14 @@
 {
-  "description": "A mobile-friendly interface that lets users explore and interact with the app’s features on the go.",
+  "title": "PAGASA · Weather & Advisories",
+  "description": "A mobile-first PAGASA weather concept with local forecasts, rainfall advisories, and illustrative weather maps.",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.png"
   },
   "accessibility": {
-    "addBypassLinks": false,
+    "addBypassLinks": true,
     "ignoreReducedMotion": false
   }
 }
