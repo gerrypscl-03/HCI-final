@@ -10,7 +10,16 @@ type IconName =
   | "sun"
   | "rain"
   | "check"
-  | "locate";
+  | "locate"
+  | "partly"
+  | "drop"
+  | "wind"
+  | "heat"
+  | "satellite"
+  | "waves"
+  | "leaf"
+  | "book"
+  | "briefcase";
 
 function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -42,11 +51,61 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
       </>
     ),
     check: <path d="m5 12 4 4L19 6" />,
+    partly: (
+      <>
+        <circle cx="16.5" cy="7" r="3.2" />
+        <path d="M5 19a5 5 0 0 1-1-9.9A7 7 0 0 1 17.4 9 5 5 0 0 1 17 19Z" />
+      </>
+    ),
     locate: (
       <>
         <circle cx="12" cy="12" r="7" />
         <circle cx="12" cy="12" r="2" />
         <path d="M12 1v4m0 14v4M1 12h4m14 0h4" />
+      </>
+    ),
+    drop: <path d="M12 3s6.5 6.4 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 9.4 12 3 12 3Z" />,
+    wind: (
+      <>
+        <path d="M3 8h11a3 3 0 1 0-3-3" />
+        <path d="M3 12h15a3 3 0 1 1-3 3" />
+        <path d="M3 16h7" />
+      </>
+    ),
+    heat: (
+      <>
+        <circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none" />
+        <path d="M12 2v2.4m0 15.2V22M2 12h2.4m15.2 0H22M4.9 4.9l1.7 1.7m10.8 10.8 1.7 1.7m0-14.2-1.7 1.7M6.6 17.4l-1.7 1.7" />
+      </>
+    ),
+    satellite: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+      </>
+    ),
+    waves: (
+      <>
+        <path d="M2 8c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+        <path d="M2 14c2-2.2 4-2.2 6 0s4 2.2 6 0 4-2.2 6 0" />
+      </>
+    ),
+    leaf: (
+      <>
+        <path d="M20 4C10 4 5 9 5 15a4 4 0 0 0 4 4c6 0 11-5 11-15Z" />
+        <path d="M4 20 16 8" />
+      </>
+    ),
+    book: (
+      <>
+        <path d="M12 5c-1.7-1.3-3.6-2-5.5-2H4v16h2.5c1.9 0 3.8.7 5.5 2 1.7-1.3 3.6-2 5.5-2H20V3h-2.5c-1.9 0-3.8.7-5.5 2Z" />
+        <path d="M12 5v16" />
+      </>
+    ),
+    briefcase: (
+      <>
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" />
       </>
     ),
   };
@@ -67,14 +126,37 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   );
 }
 
-const layers = ["Rain", "Wind", "Heat", "Satellite"];
+function PagasaLogo() {
+  return (
+    <img
+      className="brand-logo"
+      src="/assets/pagasa-logo.png"
+      alt=""
+      width={402}
+      height={381}
+    />
+  );
+}
+
+function PartlyCloudy({ size = 62 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="45" cy="15" r="10" fill="#f6b91e" />
+      <g fill="#d3e3f1">
+        <circle cx="24" cy="36" r="12" />
+        <circle cx="40" cy="34" r="10" />
+        <rect x="18" y="35" width="33" height="12" rx="6" />
+      </g>
+    </svg>
+  );
+}
+
 const hours = ["Now", "3 PM", "4 PM", "5 PM", "6 PM"];
-const temperatures = [33, 32, 31, 30, 29];
 const outlook = [
-  { day: "Today", high: 32, low: 24, rain: "Rain 60%", icon: "rain" as IconName },
-  { day: "Fri", high: 32, low: 24, rain: "Rain 30%", icon: "cloud" as IconName },
-  { day: "Sat", high: 32, low: 23, rain: "Rain 20%", icon: "cloud" as IconName },
-  { day: "Sun", high: 32, low: 23, rain: "No rain", icon: "sun" as IconName },
+  { day: "Thu", high: 32, low: 24, rain: "Rain 60%", icon: "heat" as IconName },
+  { day: "Fri", high: 32, low: 24, rain: "Rain 30%", icon: "partly" as IconName },
+  { day: "Sat", high: 32, low: 23, rain: "Rain 20%", icon: "rain" as IconName },
+  { day: "Sun", high: 32, low: 23, rain: "No rain", icon: "rain" as IconName },
   { day: "Mon", high: 32, low: 23, rain: "Rain 20%", icon: "cloud" as IconName },
 ];
 const regions: Record<string, string[]> = {
@@ -83,13 +165,40 @@ const regions: Record<string, string[]> = {
   Visayas: ["Cebu", "Iloilo", "Tacloban"],
   Mindanao: ["Davao", "Cagayan de Oro", "Zamboanga"],
 };
+const layers = ["Rain", "Wind", "Heat", "Satellite"];
+const layerIcons: Record<string, IconName> = {
+  Rain: "drop",
+  Wind: "wind",
+  Heat: "heat",
+  Satellite: "satellite",
+};
 const menuItems = [
-  ["Forecast", "Today, hourly, 5-day"],
-  ["Warnings & Cyclones", "Alerts, advisories, bulletins"],
-  ["Flood & Dams", "Water levels, flood information"],
-  ["Climate & Agriculture", "Monitoring, outlooks, agri-weather"],
-  ["Learn & About", "Glossary, news, contact"],
-  ["Professional Services", "Aviation, marine, engineering, data requests"],
+  { title: "Forecast", subtitle: "Today, hourly, 5-day", icon: "sun" as IconName, tone: "blue" },
+  {
+    title: "Warnings & Cyclones",
+    subtitle: "Alerts, advisories, bulletins",
+    icon: "warning" as IconName,
+    tone: "orange",
+  },
+  {
+    title: "Flood & Dams",
+    subtitle: "Water levels, flood information",
+    icon: "waves" as IconName,
+    tone: "teal",
+  },
+  {
+    title: "Climate & Agriculture",
+    subtitle: "Monitoring, outlooks, agri-weather",
+    icon: "leaf" as IconName,
+    tone: "green",
+  },
+  { title: "Learn & About", subtitle: "Glossary, news, contact", icon: "book" as IconName, tone: "navy" },
+  {
+    title: "Professional Services",
+    subtitle: "Aviation, marine, engineering, data requests",
+    icon: "briefcase" as IconName,
+    tone: "slate",
+  },
 ];
 
 export default function App() {
@@ -99,7 +208,7 @@ export default function App() {
   const [region, setRegion] = useState("Metro Manila");
   const [search, setSearch] = useState("");
   const [hour, setHour] = useState("Now");
-  const [layer, setLayer] = useState("Rain");
+  const [layer, setLayer] = useState("Satellite");
   const [forecastTab, setForecastTab] = useState("Hourly");
   const [saved, setSaved] = useState(false);
   const [technical, setTechnical] = useState(false);
@@ -143,15 +252,16 @@ export default function App() {
     }
   };
   const layerTabs = () => (
-    <div className="tabs map-tabs" role="tablist" aria-label="Weather map layer">
+    <div className="tabs map-tabs layer-tabs" role="tablist" aria-label="Weather map layer">
       {layers.map((item) => (
         <button
           key={item}
           role="tab"
           aria-selected={layer === item}
-          className={layer === item ? "active" : ""}
+          className={`tone-${item.toLowerCase()} ${layer === item ? "active" : ""}`}
           onClick={() => setLayer(item)}
         >
+          <Icon name={layerIcons[item]} size={19} />
           {item}
         </button>
       ))}
@@ -165,12 +275,16 @@ export default function App() {
         style={{ transform: `scale(${full ? zoom : 1})` }}
       />
       {layer !== "Rain" && (
-        <span className="map-layer-label">
+        <span className="map-layer-label" key={layer}>
+          <Icon
+            name={layer === "Wind" ? "wind" : layer === "Heat" ? "heat" : "cloud"}
+            size={18}
+          />
           {layer === "Wind"
             ? "E · 14 km/h"
             : layer === "Heat"
               ? "Heat index · 36°C"
-              : "Cloud cover · 42%"}
+              : "Cloud cover 42%"}
         </span>
       )}
       {full && (
@@ -193,26 +307,6 @@ export default function App() {
       )}
     </div>
   );
-  const warning = (detail = false) => (
-    <section className="warning-panel">
-      <div className="warning-copy">
-        <Icon name="warning" size={25} />
-        <div>
-          <h2>Warning · Orange rainfall</h2>
-          <p>
-            {detail
-              ? `${location} · Valid until 8:00 PM · Updated 2:00 PM`
-              : "Heavy rain likely in your area until 8:00 PM"}
-          </p>
-        </div>
-      </div>
-      {!detail && (
-        <button className="button orange" onClick={() => go("warning")}>
-          Read advice
-        </button>
-      )}
-    </section>
-  );
   const titles: Record<Page, string> = {
     home: "PAGASA",
     location: "Choose location",
@@ -222,105 +316,157 @@ export default function App() {
     menu: "Menu",
     info,
   };
+  const subPage = page !== "home" && page !== "menu";
+  const backTarget: Page =
+    page === "location" ? returnPage : page === "info" ? "menu" : "home";
 
   return (
     <div className="app">
-      <header className="header">
+      <header
+        className={`header${subPage ? " header-sub" : ""}${
+          subPage || page === "menu" ? " header-narrow" : ""
+        }`}
+      >
         <div className="header-inner">
-          {page !== "home" && page !== "menu" && (
-            <button
-              className="button outline back-button"
-              onClick={() =>
-                go(page === "location" ? returnPage : page === "info" ? "menu" : "home")
-              }
-            >
-              <Icon name="back" size={17} />
-              Back
-            </button>
-          )}
-          <h1 className={page === "home" ? "brand" : ""}>{titles[page]}</h1>
-          {(page === "home" || page === "menu") && (
+          <button className="brand" onClick={() => go("home")} aria-label="PAGASA — home">
+            <PagasaLogo />
+            <span className="brand-text">
+              <span className="brand-dost">Department of Science and Technology</span>
+              <span className="brand-name">PAGASA</span>
+              <span className="brand-sub">
+                Philippine Atmospheric, Geophysical and Astronomical Services Administration
+              </span>
+            </span>
+          </button>
+          <div className="header-actions">
+            {subPage && (
+              <button className="button outline back-button" onClick={() => go(backTarget)}>
+                <Icon name="back" size={17} />
+                <span className="back-label">Back</span>
+              </button>
+            )}
             <button
               className="button outline menu-button"
               onClick={() => go(page === "menu" ? "home" : "menu")}
             >
               {page === "menu" ? "Close" : "Menu"}
-              {page === "home" && (
+              {page !== "menu" && (
                 <span className="menu-lines">
                   <i />
                   <i />
                 </span>
               )}
             </button>
-          )}
+          </div>
         </div>
       </header>
 
-      <main className={`main page-${page}`}>
+      <main key={page} className={`main page-${page} page-anim`}>
+        {subPage && page !== "info" && (
+          <div className="page-title">
+            <h1>{titles[page]}</h1>
+          </div>
+        )}
+
         {page === "home" && (
           <>
-            <div className="home-alert">{warning()}</div>
-            <section className="card current-weather">
-              <button className="location-selector" onClick={chooseLocation}>
-                <Icon name="pin" />
-                <span>{location}</span>
-                <span className="change-link">Change</span>
-              </button>
-              <div className="temperature-row">
-                <div className="temperature">
-                  33°<span>C</span>
-                </div>
-                <div className="conditions">
-                  <h2>Partly cloudy</h2>
-                  <p>
-                    Observed now at Science
-                    <br className="desktop-break" /> Garden station
-                  </p>
+            <section className="alert-banner">
+              <div className="alert-main">
+                <span className="alert-icon">
+                  <Icon name="warning" size={26} />
+                </span>
+                <div className="alert-copy">
+                  <h2>Orange rainfall warning</h2>
+                  <p>Heavy rain likely in your area until 8:00 PM</p>
                 </div>
               </div>
-              <p className="weather-meta">
-                Rain: 0 mm (no rain) <span>·</span> Wind: 14 km/h E <span>·</span> Updated 2:11 PM
-              </p>
-            </section>
-            <section className="card forecast-preview">
-              <div className="section-heading">
-                <h2>Forecast</h2>
-                <span>Updated 2:00 PM</span>
-              </div>
-              <div className="tabs hour-tabs" role="tablist" aria-label="Hourly forecast">
-                {hours.map((item, i) => (
-                  <button
-                    role="tab"
-                    aria-selected={hour === item}
-                    className={hour === item ? "active" : ""}
-                    key={item}
-                    onClick={() => setHour(item)}
-                  >
-                    {item}
-                    {hour !== "Now" && <small>{temperatures[i]}°</small>}
-                  </button>
-                ))}
-              </div>
-              <p className="forecast-caption">5-day · Forecast high / low</p>
-              <div className="day-preview">
-                {["Thu", "Fri", "Sat", "Sun", "Mon"].map((day, i) => (
-                  <button
-                    key={day}
-                    onClick={() => {
-                      setForecastTab("5-day");
-                      go("forecast");
-                    }}
-                  >
-                    <span>{day}</span>
-                    <strong>32/{i < 2 ? 24 : 23}</strong>
-                  </button>
-                ))}
-              </div>
-              <button className="button primary" onClick={() => go("forecast")}>
-                See full forecast
+              <button className="button orange alert-action" onClick={() => go("warning")}>
+                Read advice
               </button>
             </section>
-            <section className="card map-preview">
+
+            <div className="home-grid">
+              <section className="card current-card">
+                <button className="location-pill" onClick={chooseLocation}>
+                  <Icon name="pin" size={21} />
+                  <span className="location-name">{location}</span>
+                  <span className="change-link">Change</span>
+                </button>
+                <div className="current-main">
+                  <div className="temperature">33°</div>
+                  <div className="current-conditions">
+                    <PartlyCloudy />
+                    <h2>Partly cloudy</h2>
+                    <p>Science Garden station</p>
+                  </div>
+                </div>
+                <div className="metric-row">
+                  <div className="metric metric-blue">
+                    <Icon name="drop" size={21} />
+                    <div>
+                      <span className="metric-label">Rain</span>
+                      <strong>0 mm</strong>
+                    </div>
+                  </div>
+                  <div className="metric metric-green">
+                    <Icon name="wind" size={21} />
+                    <div>
+                      <span className="metric-label">Wind from the east</span>
+                      <strong>14 km/h</strong>
+                    </div>
+                  </div>
+                </div>
+                <p className="updated">Updated 2:11 PM</p>
+              </section>
+
+              <section className="card forecast-card">
+                <div className="section-heading">
+                  <h2>Forecast</h2>
+                  <span>Updated 2:00 PM</span>
+                </div>
+                <div className="tabs hour-tabs" role="tablist" aria-label="Hourly forecast">
+                  {hours.map((item) => (
+                    <button
+                      role="tab"
+                      aria-selected={hour === item}
+                      className={hour === item ? "active" : ""}
+                      key={item}
+                      onClick={() => setHour(item)}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+                <p className="forecast-caption">5-day high / low</p>
+                <div className="day-tiles">
+                  {outlook.map((day) => (
+                    <button
+                      className="day-tile"
+                      key={day.day}
+                      onClick={() => {
+                        setForecastTab("5-day");
+                        go("forecast");
+                      }}
+                    >
+                      <span>{day.day}</span>
+                      {day.icon === "partly" ? (
+                        <PartlyCloudy size={26} />
+                      ) : (
+                        <Icon name={day.icon} size={26} />
+                      )}
+                      <span className="tile-temp">
+                        {day.high}° <em>{day.low}°</em>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <button className="button primary" onClick={() => go("forecast")}>
+                  See full forecast
+                </button>
+              </section>
+            </div>
+
+            <section className="card map-card">
               <div className="section-heading">
                 <h2>Weather map</h2>
                 <button className="text-button expand-map" onClick={() => go("map")}>
@@ -336,8 +482,9 @@ export default function App() {
               </button>
               {layerTabs()}
             </section>
+
             <footer className="app-footer">
-              <span className="live-dot" /> Front-end demo · Sample weather data{" "}
+              <span>Front-end demo with sample weather data</span>
               <span className="footer-credit">
                 Philippine Atmospheric, Geophysical and Astronomical Services Administration
               </span>
@@ -408,7 +555,7 @@ export default function App() {
                 </div>
               </>
             )}
-            <section className="card station-list">
+            <section className="card station-list tab-anim" key={region}>
               {(search
                 ? Object.values(regions)
                     .flat()
@@ -454,7 +601,19 @@ export default function App() {
 
         {page === "warning" && (
           <>
-            {warning(true)}
+            <section className="warning-panel">
+              <div className="warning-copy">
+                <span className="warning-icon">
+                  <Icon name="warning" size={24} />
+                </span>
+                <div>
+                  <h2>Orange rainfall warning</h2>
+                  <p>
+                    {location} · Valid until 8:00 PM · Updated 2:00 PM
+                  </p>
+                </div>
+              </div>
+            </section>
             <section className="card prose">
               <h2>What this means</h2>
               <p>
@@ -564,7 +723,7 @@ export default function App() {
               ))}
             </div>
             {forecastTab === "Hourly" && (
-              <section className="card chart-card">
+              <section className="card chart-card tab-anim" key={`chart-${forecastTab}`}>
                 <h2>Hourly forecast</h2>
                 <p className="muted">Forecast · Updated 2:00 PM</p>
                 <svg
@@ -573,7 +732,7 @@ export default function App() {
                   role="img"
                   aria-label="Temperature gradually falls from 33 to 25 degrees overnight, with rain peaking at 6 PM."
                 >
-                  <path d="M0 135H400" stroke="#d4dfe8" />
+                  <path d="M0 135H400" stroke="#dbe6f0" />
                   {[38, 62, 75, 48, 20].map((h, i) => (
                     <rect
                       key={i}
@@ -586,19 +745,19 @@ export default function App() {
                   ))}
                   <path
                     d="m12 48 73-5 75 8 75 16 74 17 79 10"
-                    stroke="#b45309"
+                    stroke="#d8690f"
                     strokeWidth="3.5"
                     fill="none"
                   />
                   <path
                     d="m12 117 73-7 75 4 75-10 74 5 79-3"
-                    stroke="#113e6c"
+                    stroke="#103e6b"
                     strokeWidth="2.5"
                     strokeDasharray="6 5"
                     fill="none"
                   />
                   {["Now", "6 PM", "12 AM", "6 AM"].map((t, i) => (
-                    <text key={t} x={i * 111} y="169" fill="#53677d" fontSize="13">
+                    <text key={t} x={i * 111} y="169" fill="#52657a" fontSize="13">
                       {t}
                     </text>
                   ))}
@@ -619,7 +778,7 @@ export default function App() {
                 </div>
               </section>
             )}
-            <section className="card outlook-card">
+            <section className="card outlook-card tab-anim" key={`outlook-${forecastTab}`}>
               <h2>5-day outlook</h2>
               <p className="muted">Forecast high / low · chance of rain</p>
               <div className="outlook-list">
@@ -668,7 +827,9 @@ export default function App() {
               </div>
             </section>
             <section className="warning-panel map-warning">
-              <Icon name="warning" size={25} />
+              <span className="warning-icon">
+                <Icon name="warning" size={22} />
+              </span>
               <div>
                 <h2>1 active warning in view</h2>
                 <p>Radar updated 2:10 PM</p>
@@ -683,19 +844,30 @@ export default function App() {
 
         {page === "menu" && (
           <nav className="menu-list" aria-label="Main navigation">
-            {menuItems.map(([title, subtitle], i) => (
+            <div className="menu-intro">
+              <h1>Menu</h1>
+              <p>Forecasts, warnings, and services from PAGASA.</p>
+            </div>
+            {menuItems.map(({ title, subtitle, icon, tone }) => (
               <button
-                className={`card menu-card ${i === 5 ? "professional" : ""}`}
+                className={`card menu-card ${tone === "slate" ? "professional" : ""}`}
                 key={title}
                 onClick={() =>
-                  i === 0 ? go("forecast") : i === 1 ? go("warning") : openInfo(title)
+                  title === "Forecast"
+                    ? go("forecast")
+                    : title === "Warnings & Cyclones"
+                      ? go("warning")
+                      : openInfo(title)
                 }
               >
-                <div>
-                  <h2>{title}</h2>
-                  <p>{subtitle}</p>
-                </div>
-                <Icon name="chevron" size={21} />
+                <span className={`menu-icon tone-${tone}`}>
+                  <Icon name={icon} size={23} />
+                </span>
+                <span className="menu-text">
+                  <strong>{title}</strong>
+                  <small>{subtitle}</small>
+                </span>
+                <Icon name="chevron" size={20} />
               </button>
             ))}
           </nav>
@@ -703,6 +875,7 @@ export default function App() {
 
         {page === "info" && (
           <section className="card prose info-card">
+            <p className="eyebrow">PAGASA</p>
             <h2>{info}</h2>
             {info === "Learn & About" ? (
               <>
